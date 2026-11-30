@@ -181,6 +181,21 @@
         </div>
       </div>
       <p class="install-script-note muted">Pin a release with <code>TDB_VERSION=0.9.2</code>, or <code>$env:TDB_VERSION = "0.9.2"</code> on Windows, after downloading the script.</p>
+
+      <div class="mirror">
+        <span class="os-label mirror-label">Mainland China / ghfast.top mirror</span>
+        <p class="mirror-note">Prefix GitHub URLs with the mirror. It does not proxy the GitHub API, so the release is pinned.</p>
+        <div class="grid-2">
+          <div class="code">
+            <code>curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/p-v-q/tdb/main/install.sh | TDB_PROXY=https://ghfast.top TDB_VERSION=0.9.2 sh</code>
+            <button class="copy" type="button" data-copy aria-label="Copy the Linux and macOS mirror install command">Copy</button>
+          </div>
+          <div class="code">
+            <code>$env:TDB_PROXY = "https://ghfast.top"; $env:TDB_VERSION = "0.9.2"; irm https://ghfast.top/https://raw.githubusercontent.com/p-v-q/tdb/main/install.ps1 | iex</code>
+            <button class="copy" type="button" data-copy aria-label="Copy the Windows mirror install command">Copy</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="grid-3">

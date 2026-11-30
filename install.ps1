@@ -8,6 +8,8 @@
 #                                 (default: %LOCALAPPDATA%\Programs\tdb)
 #   -NoPath                       do not add the install directory to PATH
 #   TDB_REPO                      owner/repo to download from (default: p-v-q/tdb)
+#   TDB_PROXY                     release mirror prefix that accepts
+#                                 <mirror>/https://github.com/... (default: none)
 [CmdletBinding()]
 param(
     [string]$Version = $env:TDB_VERSION,
@@ -24,6 +26,7 @@ try {
 }
 
 $repo = if ($env:TDB_REPO) { $env:TDB_REPO } else { 'p-v-q/tdb' }
+$proxy = if ($env:TDB_PROXY) { $env:TDB_PROXY.TrimEnd('/') + '/' } else { '' }
 
 $archRaw = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
 $arch = switch ($archRaw.ToUpperInvariant()) {
@@ -33,12 +36,12 @@ $arch = switch ($archRaw.ToUpperInvariant()) {
 }
 
 if (-not $Version) {
-    $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers @{ 'User-Agent' = 'tdb-install' }
+    $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -Headers @{ 'User-Agent' = 'tdb-install' } -TimeoutSec 20
     $Version = $release.tag_name
 }
 $Version = $Version -replace '^v', ''
 $asset = "tdb_${Version}_windows_${arch}.zip"
-$base = "https://github.com/$repo/releases/download/v$Version"
+$base = "${proxy}https://github.com/$repo/releases/download/v$Version"
 
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ('tdb-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $tmp | Out-Null

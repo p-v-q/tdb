@@ -60,6 +60,38 @@ irm https://raw.githubusercontent.com/p-v-q/tdb/main/install.ps1 -OutFile instal
 .\install.ps1
 ```
 
+### Mainland China mirror
+
+When `github.com` is slow or unreachable, prefix GitHub URLs with
+[ghfast.top](https://ghfast.top/). The mirror does not proxy
+`api.github.com`, so pin the release: the current tag is on
+[Releases](https://github.com/p-v-q/tdb/releases).
+
+**Linux and macOS:**
+
+```bash
+curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/p-v-q/tdb/main/install.sh | TDB_PROXY=https://ghfast.top TDB_VERSION=0.9.2 sh
+```
+
+**Windows (PowerShell):**
+
+```powershell
+$env:TDB_PROXY = "https://ghfast.top"
+$env:TDB_VERSION = "0.9.2"
+irm https://ghfast.top/https://raw.githubusercontent.com/p-v-q/tdb/main/install.ps1 | iex
+```
+
+**Archives and source:**
+
+```bash
+curl -LO "https://ghfast.top/https://github.com/p-v-q/tdb/releases/download/v0.9.2/tdb_0.9.2_linux_amd64.tar.gz"
+git clone https://ghfast.top/https://github.com/p-v-q/tdb.git
+```
+
+`ghfast.top` is a third-party service. `SHA256SUMS` is fetched through the
+same mirror, so it guards against corrupted downloads, not against a malicious
+mirror.
+
 ### Manual download
 
 Assets are named `tdb_<version>_<os>_<arch>`, with `os` equal to

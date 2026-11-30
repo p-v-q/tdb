@@ -8,11 +8,19 @@
 #   TDB_INSTALL_DIR   directory for the tdb binary (default: /usr/local/bin
 #                     when writable, otherwise ~/.local/bin)
 #   TDB_REPO          owner/repo to download from (default: p-v-q/tdb)
+#   TDB_PROXY         release mirror prefix that accepts
+#                     <mirror>/https://github.com/... (default: none)
 set -eu
 
 REPO="${TDB_REPO:-p-v-q/tdb}"
 VERSION="${TDB_VERSION:-}"
 INSTALL_DIR="${TDB_INSTALL_DIR:-}"
+
+PROXY="${TDB_PROXY:-}"
+case "$PROXY" in
+	"" | */) ;;
+	*) PROXY="${PROXY}/" ;;
+esac
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'tdb: %s\n' "$*" >&2; exit 1; }
@@ -22,10 +30,10 @@ command -v tar >/dev/null 2>&1 || die "tar is required"
 
 if command -v curl >/dev/null 2>&1; then
 	download() { curl -fsSL "$1" -o "$2"; }
-	fetch() { curl -fsSL "$1"; }
+	fetch() { curl -fsSL --max-time 20 "$1"; }
 elif command -v wget >/dev/null 2>&1; then
 	download() { wget -q "$1" -O "$2"; }
-	fetch() { wget -qO- "$1"; }
+	fetch() { wget -q -T 20 -O- "$1"; }
 else
 	die "curl or wget is required"
 fi
@@ -46,14 +54,14 @@ esac
 
 if [ -z "$VERSION" ]; then
 	api="https://api.github.com/repos/${REPO}/releases/latest"
-	json="$(fetch "$api")" || die "cannot query the latest release; set TDB_VERSION"
+	json="$(fetch "$api")" || die "cannot query the latest release; set TDB_VERSION (required with most mirrors)"
 	VERSION="$(printf '%s' "$json" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
 	[ -n "$VERSION" ] || die "cannot determine the latest version; set TDB_VERSION"
 fi
 VERSION="${VERSION#v}"
 
 asset="tdb_${VERSION}_${os}_${arch}.tar.gz"
-base="https://github.com/${REPO}/releases/download/v${VERSION}"
+base="${PROXY}https://github.com/${REPO}/releases/download/v${VERSION}"
 tmp="$(mktemp -d 2>/dev/null || mktemp -dt tdb.XXXXXX)"
 trap 'rm -rf "$tmp"' EXIT INT TERM
 
