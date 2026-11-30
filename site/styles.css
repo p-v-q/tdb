@@ -505,6 +505,44 @@ p {
   margin-top: auto;
 }
 
+.install-script {
+  margin-bottom: 22px;
+  padding: 24px;
+  border: 1px solid rgba(61, 220, 151, 0.28);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(61, 220, 151, 0.075), rgba(61, 220, 151, 0.015));
+}
+
+.install-script-copy h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.install-script-copy p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.install-script .grid-2 {
+  margin-top: 18px;
+}
+
+.os-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.install-script-note {
+  margin-top: 14px;
+  font-size: 0.82rem;
+}
+
 .code {
   position: relative;
   border: 1px solid var(--border);

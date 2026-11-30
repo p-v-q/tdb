@@ -156,7 +156,31 @@
   <section id="install" class="section wrap">
     <div class="section-head">
       <h2>One binary. No server.</h2>
-      <p>Pick the archive for your OS, use Go, or run the container image.</p>
+      <p>Install with a script, download an archive, use Go, or run the container image.</p>
+    </div>
+
+    <div class="install-script">
+      <div class="install-script-copy">
+        <h3>Install with a script</h3>
+        <p>Detects the OS and architecture, verifies the release against <code>SHA256SUMS</code>, installs <code>tdb</code> and adds it to <code>PATH</code> where needed.</p>
+      </div>
+      <div class="grid-2">
+        <div class="os-block">
+          <span class="os-label">Linux / macOS</span>
+          <div class="code">
+            <code>curl -fsSL https://raw.githubusercontent.com/p-v-q/tdb/main/install.sh | sh</code>
+            <button class="copy" type="button" data-copy aria-label="Copy the Linux and macOS install command">Copy</button>
+          </div>
+        </div>
+        <div class="os-block">
+          <span class="os-label">Windows / PowerShell</span>
+          <div class="code">
+            <code>irm https://raw.githubusercontent.com/p-v-q/tdb/main/install.ps1 | iex</code>
+            <button class="copy" type="button" data-copy aria-label="Copy the Windows install command">Copy</button>
+          </div>
+        </div>
+      </div>
+      <p class="install-script-note muted">Pin a release with <code>TDB_VERSION=0.9.2</code>, or <code>$env:TDB_VERSION = "0.9.2"</code> on Windows, after downloading the script.</p>
     </div>
 
     <div class="grid-3">
