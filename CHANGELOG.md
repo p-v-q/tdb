@@ -6,6 +6,17 @@ All notable changes to TDB are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-11-30
+
+### Added
+
+- **Mirror installs:** `install.sh` and `install.ps1` accept `TDB_PROXY` to prefix release downloads with a GitHub mirror such as [ghfast.top](https://ghfast.top/); the README and the project page show pinned Linux/macOS and Windows one-liners.
+- **Install scripts on the project page:** the landing page now shows the one-line installers next to the archive, Go and container options.
+
+### Changed
+
+- **Release lookup timeout:** the installers stop waiting on `api.github.com` after 20 seconds and point at `TDB_VERSION`, which most mirrors require.
+
 ## [0.9.2] - 2026-11-27
 
 ### Added
@@ -570,7 +581,8 @@ Release highlights:
   reaches the application, so the pending changes could not be applied there.
   `Ctrl+Enter` (which the terminals send as `Ctrl+J`) applies them as well.
 
-[unreleased]: https://github.com/p-v-q/tdb/compare/v0.9.2...HEAD
+[unreleased]: https://github.com/p-v-q/tdb/compare/v0.9.3...HEAD
+[0.9.3]: https://github.com/p-v-q/tdb/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/p-v-q/tdb/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/p-v-q/tdb/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/p-v-q/tdb/compare/v0.8.0...v0.9.0

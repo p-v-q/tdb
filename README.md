@@ -50,11 +50,11 @@ first:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/p-v-q/tdb/main/install.sh -o /tmp/tdb-install.sh
-TDB_VERSION=0.9.2 TDB_INSTALL_DIR="$HOME/bin" sh /tmp/tdb-install.sh
+TDB_VERSION=0.9.3 TDB_INSTALL_DIR="$HOME/bin" sh /tmp/tdb-install.sh
 ```
 
 ```powershell
-$env:TDB_VERSION = "0.9.2"
+$env:TDB_VERSION = "0.9.3"
 $env:TDB_INSTALL_DIR = "$HOME\bin"
 irm https://raw.githubusercontent.com/p-v-q/tdb/main/install.ps1 -OutFile install.ps1
 .\install.ps1
@@ -70,21 +70,21 @@ When `github.com` is slow or unreachable, prefix GitHub URLs with
 **Linux and macOS:**
 
 ```bash
-curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/p-v-q/tdb/main/install.sh | TDB_PROXY=https://ghfast.top TDB_VERSION=0.9.2 sh
+curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/p-v-q/tdb/main/install.sh | TDB_PROXY=https://ghfast.top TDB_VERSION=0.9.3 sh
 ```
 
 **Windows (PowerShell):**
 
 ```powershell
 $env:TDB_PROXY = "https://ghfast.top"
-$env:TDB_VERSION = "0.9.2"
+$env:TDB_VERSION = "0.9.3"
 irm https://ghfast.top/https://raw.githubusercontent.com/p-v-q/tdb/main/install.ps1 | iex
 ```
 
 **Archives and source:**
 
 ```bash
-curl -LO "https://ghfast.top/https://github.com/p-v-q/tdb/releases/download/v0.9.2/tdb_0.9.2_linux_amd64.tar.gz"
+curl -LO "https://ghfast.top/https://github.com/p-v-q/tdb/releases/download/v0.9.3/tdb_0.9.3_linux_amd64.tar.gz"
 git clone https://ghfast.top/https://github.com/p-v-q/tdb.git
 ```
 
@@ -100,7 +100,7 @@ Assets are named `tdb_<version>_<os>_<arch>`, with `os` equal to
 **Linux (amd64 shown):**
 
 ```bash
-VERSION=0.9.2
+VERSION=0.9.3
 curl -LO "https://github.com/p-v-q/tdb/releases/download/v${VERSION}/tdb_${VERSION}_linux_amd64.tar.gz"
 tar -xzf "tdb_${VERSION}_linux_amd64.tar.gz"
 sudo install -m 0755 "tdb_${VERSION}_linux_amd64/tdb" /usr/local/bin/tdb
@@ -110,7 +110,7 @@ tdb -version
 **macOS (arm64 shown; use `darwin_amd64` on Intel):**
 
 ```bash
-VERSION=0.9.2
+VERSION=0.9.3
 curl -LO "https://github.com/p-v-q/tdb/releases/download/v${VERSION}/tdb_${VERSION}_darwin_arm64.tar.gz"
 tar -xzf "tdb_${VERSION}_darwin_arm64.tar.gz"
 sudo install -m 0755 "tdb_${VERSION}_darwin_arm64/tdb" /usr/local/bin/tdb
@@ -120,7 +120,7 @@ tdb -version
 **Windows (amd64 shown; use `windows_arm64` on ARM):**
 
 ```powershell
-$VERSION = "0.9.2"
+$VERSION = "0.9.3"
 $asset = "tdb_${VERSION}_windows_amd64.zip"
 Invoke-WebRequest "https://github.com/p-v-q/tdb/releases/download/v$VERSION/$asset" -OutFile $asset
 Expand-Archive $asset -DestinationPath .
